@@ -67,6 +67,8 @@ fun MainSettingsPage(
         },
     )
 
+    val clickScanSummary = stringResource(R.string.settings_summary_clickscan)
+
     val summaryFor: (SettingsPage) -> String = { page ->
         when (page) {
             SettingsPage.General -> generalSummary
@@ -77,8 +79,6 @@ fun MainSettingsPage(
             SettingsPage.About -> BuildConfig.VERSION_NAME
         }
     }
-
-    val clickScanSummary = stringResource(R.string.settings_summary_clickscan)
 
     val groupedPages = SettingsPage.entries.groupBy { it.group }
 
