@@ -72,10 +72,13 @@ fun MainSettingsPage(
             SettingsPage.General -> generalSummary
             SettingsPage.Notification -> notificationSummary
             SettingsPage.Overlay -> overlaySummary
+            SettingsPage.ClickScan -> clickScanSummary
             SettingsPage.Background -> backgroundSummary
             SettingsPage.About -> BuildConfig.VERSION_NAME
         }
     }
+
+    val clickScanSummary = stringResource(R.string.settings_summary_clickscan)
 
     val groupedPages = SettingsPage.entries.groupBy { it.group }
 

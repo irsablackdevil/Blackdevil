@@ -6,6 +6,10 @@ import android.net.ConnectivityManager
 import android.os.PowerManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
+import vip.mystery0.pixel.meter.clicker.ClickSettingsRepository
+import vip.mystery0.pixel.meter.clicker.SpikeRecorder
+import vip.mystery0.pixel.meter.clicker.TapTracker
+import vip.mystery0.pixel.meter.clicker.clickDataStore
 import vip.mystery0.pixel.meter.data.repository.DataStoreRepository
 import vip.mystery0.pixel.meter.data.repository.NetworkRepository
 import vip.mystery0.pixel.meter.data.repository.dataStore
@@ -21,6 +25,11 @@ val appModule = module {
     single { SpeedDataSource(get()) }
 
     single { NetworkRepository(get(), get()) }
+
+    // BLACKDEVIL Click Scan
+    single { ClickSettingsRepository(androidContext().clickDataStore) }
+    single { TapTracker() }
+    single { SpikeRecorder(get(), get(), get(), get()) }
 
     factory { NotificationHelper(androidContext()) }
     factory { OverlayWindow(androidContext(), get()) }

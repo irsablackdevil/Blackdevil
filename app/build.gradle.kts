@@ -4,15 +4,16 @@ plugins {
 }
 
 val packageName = "vip.mystery0.pixel.meter"
-val gitVersionCode: Int = providers.exec {
+val blackDevilApplicationId = "com.blackdevil.meter"
+val gitVersionCode: Int = runCatching { providers.exec {
     commandLine(
         "git",
         "rev-list",
         "HEAD",
         "--count"
     )
-}.standardOutput.asText.get().trim().toInt()
-val gitVersionName: String =
+}.standardOutput.asText.get().trim().toInt() }.getOrDefault(1)
+val gitVersionName: String = runCatching {
     providers.exec {
         commandLine(
             "git",
@@ -21,6 +22,7 @@ val gitVersionName: String =
             "HEAD"
         )
     }.standardOutput.asText.get().trim()
+}.getOrDefault("local")
 val appVersionName: String = libs.versions.app.version.get()
 
 private val androidLocaleQualifierRegex = Regex("""^(?:[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[A-Za-z]{2,3}(?:\+[A-Za-z0-9]{2,8})*)$""")
@@ -66,7 +68,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = packageName
+        applicationId = blackDevilApplicationId
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = gitVersionCode

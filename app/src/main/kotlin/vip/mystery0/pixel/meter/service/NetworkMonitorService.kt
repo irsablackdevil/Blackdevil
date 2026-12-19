@@ -27,6 +27,7 @@ import vip.mystery0.pixel.meter.data.repository.NetworkRepository
 import vip.mystery0.pixel.meter.data.source.NetSpeedData
 import vip.mystery0.pixel.meter.spike.SPIKE_ALERT_COLOR
 import vip.mystery0.pixel.meter.ui.overlay.OverlayWindow
+import vip.mystery0.pixel.meter.clicker.SpikeRecorder
 import vip.mystery0.pixel.meter.util.AppLocaleManager
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -44,6 +45,7 @@ class NetworkMonitorService : Service() {
     private val notificationHelper: NotificationHelper by inject()
     private val notificationManager: NotificationManager by inject()
     private val overlayWindow: OverlayWindow by inject()
+    private val spikeRecorder: SpikeRecorder by inject()
 
     private var serviceJob: Job? = null
     private var beepJob: Job? = null
@@ -122,6 +124,9 @@ class NetworkMonitorService : Service() {
 
     private fun startMonitoring() {
         serviceJob?.cancel()
+
+        // The recorder sets the spike direction, so it must start before monitoring does.
+        spikeRecorder.start(scope)
 
         // Start Repository Monitoring
         repository.startMonitoring()
@@ -284,6 +289,7 @@ class NetworkMonitorService : Service() {
         notificationPostedAtMillis = 0L
         lastNotificationFingerprint = null
         overlayWindow.hide()
+        spikeRecorder.stop()
         repository.stopMonitoring()
         stopForeground(STOP_FOREGROUND_REMOVE)
     }

@@ -38,6 +38,15 @@ fun AboutSettingsSection() {
                         trailing = SettingsRowTrailing.NONE,
                     )
                 },
+                SettingsRowItem("blackdevil") { modifier ->
+                    SettingsItemRow(
+                        modifier = modifier,
+                        title = stringResource(R.string.bd_about_title),
+                        summary = stringResource(R.string.bd_about_summary),
+                        icon = Icons.Rounded.Info,
+                        trailing = SettingsRowTrailing.NONE,
+                    )
+                },
                 SettingsRowItem("github") { modifier ->
                     SettingsItemRow(
                         modifier = modifier,

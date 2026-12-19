@@ -293,6 +293,7 @@ private fun SettingsDetailPane(
             SettingsPage.General -> GeneralSettingsSection(viewModel)
             SettingsPage.Notification -> NotificationSettingsSection(viewModel)
             SettingsPage.Overlay -> OverlaySettingsSection(viewModel)
+            SettingsPage.ClickScan -> ClickScanSettingsSection()
             SettingsPage.Background -> BackgroundSettingsSection(viewModel)
             SettingsPage.About -> AboutSettingsSection()
         }

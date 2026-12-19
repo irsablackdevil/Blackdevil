@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_category_clickscan">Click Scan</string>
+    <string name="settings_summary_clickscan">Scan klik, lonjakan tap, laporan</string>
+    <string name="bd_accessibility_label" translatable="false">BLACKDEVIL Click Scan</string>
+    <string name="bd_accessibility_desc">Dipakai untuk mengirim ketukan pada titik yang Anda atur dan mengukur respons jaringan setelah tiap ketukan. Tidak membaca atau menyimpan isi layar.</string>
+    <string name="bd_tile_scan_label">Scan klik</string>
+    <string name="bd_scan_channel">Ringkasan scan</string>
+    <string name="bd_scan_done">Scan klik selesai</string>
+    <string name="bd_about_title">BLACKDEVIL V.1</string>
+    <string name="bd_about_summary">Berbasis PixelMeter (Apache 2.0) dengan fitur Click Scan dari ZR Click Monitor</string>
+</resources>

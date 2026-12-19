@@ -211,6 +211,10 @@ class NetworkRepository(
 
     private val spikeDetector = SpikeDetector()
 
+    /** Which direction the spike detector watches: 0 = download only, 1 = upload only. */
+    @Volatile
+    var spikeDirection: Int = 0
+
     private var monitoringJob: Job? = null
     private val scope = CoroutineScope(Dispatchers.Default)
     private val monitoringStateLock = Any()
@@ -799,7 +803,7 @@ class NetworkRepository(
                                 if (_isSpikeAlertEnabled.value) {
                                     val spike = spikeDetector.evaluate(
                                         nowMillis = currentTime,
-                                        bytesPerSecond = speed.totalSpeed,
+                                        bytesPerSecond = if (spikeDirection == 1) speed.uploadSpeed else speed.downloadSpeed,
                                         multiplier = _spikeMultiplier.value,
                                         floorBytesPerSecond = _spikeFloorBytesPerSecond.value
                                     )
